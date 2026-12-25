@@ -42,16 +42,17 @@ jobs:
       uses: actions/checkout@v7
       with:
         repository: YosysHQ/nextpnr
-        ref: master
+        ref: main
         path: nextpnr
         submodules: true
 
     - name: Install nextpnr
       working-directory: nextpnr
       run: |
-        cmake -DARCH=ice40 -DCMAKE_INSTALL_PREFIX=/usr/local .
-        make -j$(nproc)
-        sudo make install
+        mkdir -p build
+        cmake . -B build -DARCH=ice40 -DCMAKE_INSTALL_PREFIX=/usr/local
+        make -C build -j$(nproc)
+        sudo make -C build install
 
     - name: Checkout yosys
       uses: actions/checkout@v7
