@@ -11,14 +11,14 @@ VELDT blinker example with Clash
 2. Install & Setup [Project IceStorm](https://github.com/standardsemiconductor/VELDT-info#project-icestorm)
 3. Clone this repo:
    ```console
-   foo@bar:~$ git clone https://github.com/standardsemiconductor/VELDT-blinker-clash.git
-   foo@bar:~$ cd VELDT-blinker-clash
-   foo@bar:~/VELDT-blinker-clash$ cabal build
+   git clone https://github.com/standardsemiconductor/VELDT-blinker-clash.git
+   cd VELDT-blinker-clash
+   cabal build
    ```
 ## Usage
 Plug VELDT into computer USB port, make sure switches are set to ON and FLASH. Verify PWR LED illuminated red. To program the VELDT and run the blinker example:
 ```console
-foo@bar:~/VELDT-blinker-clash$ cabal run blinker -- prog
+cabal run blinker -- prog
 ```
 
 Other commands:
@@ -32,8 +32,10 @@ Other commands:
 
 [`shake/Shake.hs`](shake/Shake.hs) is responsible for compiling the source with Clash and running the Icestorm flow.
 ## Info
-VELDT avaliable now on [standardsemiconductor.com](https://www.standardsemiconductor.com)
+VELDT limited quantity for sale $74.70 US only, email standard.semiconductor@gmail.com
 
 More information about the board can be found in the [VELDT-info](https://github.com/standardsemiconductor/VELDT-info#veldt-info) repo
 
 Follow Standard Semiconductor on [LinkedIn](https://www.linkedin.com/company/standard-semiconductor/)
+
+Check out the website [standardsemiconductor.com](https://www.standardsemiconductor.com)
