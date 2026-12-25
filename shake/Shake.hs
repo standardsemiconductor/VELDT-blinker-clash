@@ -39,7 +39,7 @@ main = shakeArgs shakeOptions{ shakeFiles = "_build" } $ do
     cmd_ "yosys"
          "-q"
          "-p"
-         ["synth_ice40 -top " ++ blinkerTop ++ " -json " ++ out ++ " -abc2"]
+         ["synth_ice40 -top " ++ blinkerTop ++ " -json " ++ out]
          [verilog </> "*.v"]
 
   -- place and route NextPNR
