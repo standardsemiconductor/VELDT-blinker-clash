@@ -14,12 +14,12 @@ jobs:
     runs-on: ${{ matrix.os }} 
     strategy:
       matrix:
-        ghc: ['9.0', '9.4']
-        os: [ubuntu-20.04]
+        ghc: ['9.10']
+        os: [ubuntu-26.04]
     name: ${{ matrix.os }} GHC ${{ matrix.ghc }}
     steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Install icestorm prerequisites
       run: |
@@ -27,7 +27,7 @@ jobs:
         sudo apt-get install build-essential clang bison flex libreadline-dev gawk tcl-dev libffi-dev git graphviz xdot pkg-config python python3 libftdi-dev qt5-default python3-dev libboost-all-dev cmake libeigen3-dev
 
     - name: Checkout icestorm
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: YosysHQ/icestorm
         path: icestorm
@@ -39,7 +39,7 @@ jobs:
         sudo make install
 
     - name: Checkout nextpnr
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: YosysHQ/nextpnr
         ref: master
@@ -54,7 +54,7 @@ jobs:
         sudo make install
 
     - name: Checkout yosys
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         repository: YosysHQ/yosys
         ref: main
@@ -78,26 +78,8 @@ jobs:
         cabal configure --enable-tests --enable-benchmarks --disable-documentation
         cabal build --dry-run
 
-    - name: Restore cached dependencies
-      uses: actions/cache/restore@v4
-      id: cache
-      env:
-        key: ${{ runner.os }}-ghc-${{ steps.setup.outputs.ghc-version }}-cabal-${{ steps.setup.outputs.cabal-version }}
-      with:
-        path: ${{ steps.setup.outputs.cabal-store }}
-        key: ${{ env.key }}-plan-${{ hashFiles('**/plan.json') }}
-        restore-keys: ${{ env.key }}-
-
     - name: Install dependencies
-      if: steps.cache.outputs.cache-hit != 'true'
       run: cabal build all --only-dependencies
-
-    - name: Save cached dependencies
-      uses: actions/cache/save@v4
-      if: steps.cache.outputs.cache-hit != 'true'
-      with:
-        path: ${{ steps.setup.outputs.cabal-store }}
-        key: ${{ steps.cache.outputs.cache-primary-key }}
 
     - name: Build
       run: cabal build all
